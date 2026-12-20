@@ -1,0 +1,6 @@
+/References/
+/preview/
+*.mp4
+*.mov
+.env*
+__pycache__/

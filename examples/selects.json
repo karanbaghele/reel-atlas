@@ -1,0 +1,5 @@
+[
+  {"in":0,"out":1.5,"text":"One more lap?","keep":true,"cue":"wheel"},
+  {"in":1.5,"out":3,"text":"um","keep":false},
+  {"in":3,"out":5,"text":"Coffee first.","keep":true,"cue":"cup"}
+]
