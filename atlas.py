@@ -12,7 +12,8 @@ if cmd=='drive':
  m=re.fullmatch(r'/file/d/([a-zA-Z0-9_-]+)(?:/view)?/?',u.path)
  if not (m and u.scheme=='https' and u.hostname=='drive.google.com'):sys.exit('Expected a Drive file link')
  q=dict(export='download',id=m[1])
- if 'resourcekey' in parse_qs(u.query):q['resourcekey']=parse_qs(u.query)['resourcekey'][0]
+ query = parse_qs(u.query)
+ if 'resourcekey' in query:q['resourcekey']=query['resourcekey'][0]
  print('https://drive.google.com/uc?'+urlencode(q))
 elif cmd=='proxy':
  src,dst=args
