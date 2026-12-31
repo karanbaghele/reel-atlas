@@ -23,11 +23,13 @@ elif cmd=='cut':
  lines=[];clock=last=0
  for i,x in enumerate(rows,1):
   a,b=float(x['in']),float(x['out'])
-  if not (last<=a<b and math.isfinite(b) and x['text'].strip()):sys.exit(f'Check row {i}')
+  if not (last<=a<b and math.isfinite(b)):sys.exit(f'Check row {i}')
+  text=x['text'].strip()
+  if not text:sys.exit(f'Check row {i}')
   last=b
   if x['keep'] is not True:continue
   end=clock+b-a
-  lines.append((a,b,round(clock,3),round(end,3),x['text'].strip(),x.get('cue','')))
+  lines.append((a,b,round(clock,3),round(end,3),text,x.get('cue','')))
   clock=end
  if not lines:sys.exit('No selections')
  p=Path(dst);p.mkdir()
